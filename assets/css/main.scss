@@ -7,7 +7,28 @@
 @import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // skin
 @import "minimal-mistakes"; // main partials
 
-/* 검색 화면: 화면 가득 큰 글자 대신 가운데 정렬된 검색 상자로 바꿈 */
+/* 검색: 돋보기 버튼 대신 메뉴 줄에 항상 떠 있는 검색칸 (칸은 _includes/footer/custom.html 에서 넣음) */
+.nav-search {
+  width: 11rem;
+  margin: 0 0 0 1rem;
+  padding: 0.45em 0.9em 0.45em 2.3em;
+  border: 1px solid #d9dde1;
+  border-radius: 999px;
+  background: #f7f8f8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236f777d' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 0.8em center / 1em;
+  box-shadow: none;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
+}
+
+.nav-search:focus {
+  outline: none;
+  border-color: #6f777d;
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgba(111, 119, 125, 0.18);
+}
+
+/* 검색 결과 화면: 테마의 큰 입력칸은 숨기고 결과만 가운데에 보여 줌 */
 .search-content {
   padding: 3rem 1rem 4rem;
 }
@@ -16,23 +37,12 @@
   max-width: 640px;
 }
 
-.search-content .search-input {
-  padding: 0.8em 1em 0.8em 2.75em;
-  border: 1px solid #d9dde1;
-  border-radius: 12px;
-  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236f777d' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 0.95em center / 1.15em;
-  font-size: 1.0625rem;
-  line-height: 1.5;
-  transition: border-color 0.15s, box-shadow 0.15s;
-}
-
-.search-content .search-input:focus {
-  border-color: #6f777d;
-  box-shadow: 0 0 0 3px rgba(111, 119, 125, 0.18);
+.search-content__form {
+  display: none;
 }
 
 .search-content .results__found {
-  margin: 1rem 0 1.5rem;
+  margin: 0 0 1.5rem;
   color: #6f777d;
   font-size: 0.8125rem;
 }
@@ -48,6 +58,50 @@
   font-size: 1.125rem;
 }
 
-.search-content__form {
-  padding: 0;
+/* 글 목록: 글 하나를 상자로 구분하고 그 안에 태그를 보여 줌 */
+.list__item .archive__item {
+  margin-bottom: 1rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid #e3e6e8;
+  border-radius: 12px;
+  background: #fff;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.list__item .archive__item:hover {
+  border-color: #b6bcc1;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.list__item .archive__item-title {
+  margin-top: 0;
+}
+
+.list__item .archive__item-title a {
+  text-decoration: none;
+}
+
+.list__item .archive__item-excerpt {
+  margin-bottom: 0;
+}
+
+.archive__item-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.9rem 0 0;
+}
+
+.archive__item-tag {
+  padding: 0.2em 0.75em;
+  border-radius: 999px;
+  background: #f2f3f3;
+  color: #494e52;
+  font-size: 0.6875rem;
+  text-decoration: none;
+}
+
+.archive__item-tag:hover {
+  background: #e3e6e8;
+  color: #222;
 }

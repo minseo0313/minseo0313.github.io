@@ -1,11 +1,33 @@
-<!-- 다른 사이트로 가는 링크는 새 탭에서 연다 (테마에 설정 옵션이 없어서 추가) -->
 <script>
   document.addEventListener('DOMContentLoaded', function () {
+    // 다른 사이트로 가는 링크는 새 탭에서 연다 (테마에 설정 옵션이 없어서 추가)
     document.querySelectorAll('a[href^="http"]').forEach(function (a) {
       if (a.hostname !== location.hostname) {
         a.target = '_blank';
         a.relList.add('noopener');
       }
+    });
+
+    // 돋보기 버튼을 메뉴 줄의 검색칸으로 바꾼다. 글자를 넣으면 테마의 검색 결과 화면이 열리고, 지우면 닫힌다
+    var toggle = document.querySelector('.search__toggle');
+    var panel = document.querySelector('.search-content');
+    var page = document.querySelector('.initial-content');
+    var themeInput = document.querySelector('input#search');
+    if (!toggle || !panel || !page || !themeInput) return;
+
+    var box = document.createElement('input');
+    box.type = 'search';
+    box.className = 'nav-search';
+    box.placeholder = 'Search';
+    box.setAttribute('aria-label', 'Search');
+    toggle.replaceWith(box);
+
+    box.addEventListener('input', function () {
+      var on = box.value.trim() !== '';
+      panel.classList.toggle('is--visible', on);
+      page.classList.toggle('is--hidden', on);
+      themeInput.value = box.value;
+      themeInput.dispatchEvent(new KeyboardEvent('keyup', { bubbles: true })); // 테마의 검색은 keyup 을 듣는다
     });
   });
 </script>
