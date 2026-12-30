@@ -1,0 +1,11 @@
+<!-- 다른 사이트로 가는 링크는 새 탭에서 연다 (테마에 설정 옵션이 없어서 추가) -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('a[href^="http"]').forEach(function (a) {
+      if (a.hostname !== location.hostname) {
+        a.target = '_blank';
+        a.relList.add('noopener');
+      }
+    });
+  });
+</script>
