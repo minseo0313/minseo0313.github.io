@@ -10,7 +10,7 @@
 /* 검색: 돋보기 버튼 대신 메뉴 줄에 항상 떠 있는 검색칸 (칸은 _includes/footer/custom.html 에서 넣음) */
 .nav-search {
   width: 11rem;
-  margin: 0 0 0 1rem;
+  margin: 0 0 0 -11rem; // 자리 채움으로 남긴 돋보기 버튼 위에 겹쳐 놓음
   padding: 0.45em 0.9em 0.45em 2.3em;
   border: 1px solid #d9dde1;
   border-radius: 999px;
@@ -26,6 +26,13 @@
   border-color: #6f777d;
   background-color: #fff;
   box-shadow: 0 0 0 3px rgba(111, 119, 125, 0.18);
+}
+
+.greedy-nav .search__toggle {
+  width: 12rem;
+  margin: 0;
+  padding: 0;
+  visibility: hidden;
 }
 
 /* 검색 결과 화면: 테마의 큰 입력칸은 숨기고 결과만 가운데에 보여 줌 */

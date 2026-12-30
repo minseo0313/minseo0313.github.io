@@ -8,7 +8,7 @@
       }
     });
 
-    // 돋보기 버튼을 메뉴 줄의 검색칸으로 바꾼다. 글자를 넣으면 테마의 검색 결과 화면이 열리고, 지우면 닫힌다
+    // 돋보기 버튼 자리에 메뉴 줄 검색칸을 놓는다. 글자를 넣으면 테마의 검색 결과 화면이 열리고, 지우면 닫힌다
     var toggle = document.querySelector('.search__toggle');
     var panel = document.querySelector('.search-content');
     var page = document.querySelector('.initial-content');
@@ -20,7 +20,10 @@
     box.className = 'nav-search';
     box.placeholder = 'Search';
     box.setAttribute('aria-label', 'Search');
-    toggle.replaceWith(box);
+    // 돋보기 버튼은 지우지 않고 보이지 않는 자리 채움으로 남긴다. 테마가 이 버튼의 폭으로 메뉴를 접을지 계산한다
+    toggle.setAttribute('aria-hidden', 'true');
+    toggle.tabIndex = -1;
+    toggle.after(box);
 
     box.addEventListener('input', function () {
       var on = box.value.trim() !== '';
