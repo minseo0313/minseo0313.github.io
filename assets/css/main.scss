@@ -1,0 +1,53 @@
+---
+# 테마의 기본 스타일을 불러온 뒤, 아래에 이 블로그만의 스타일을 덧붙인다
+---
+
+@charset "utf-8";
+
+@import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // skin
+@import "minimal-mistakes"; // main partials
+
+/* 검색 화면: 화면 가득 큰 글자 대신 가운데 정렬된 검색 상자로 바꿈 */
+.search-content {
+  padding: 3rem 1rem 4rem;
+}
+
+.search-content__inner-wrap {
+  max-width: 640px;
+}
+
+.search-content .search-input {
+  padding: 0.8em 1em 0.8em 2.75em;
+  border: 1px solid #d9dde1;
+  border-radius: 12px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236f777d' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 0.95em center / 1.15em;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.search-content .search-input:focus {
+  border-color: #6f777d;
+  box-shadow: 0 0 0 3px rgba(111, 119, 125, 0.18);
+}
+
+.search-content .results__found {
+  margin: 1rem 0 1.5rem;
+  color: #6f777d;
+  font-size: 0.8125rem;
+}
+
+.search-content .archive__item {
+  width: 100%;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid #f2f3f3;
+}
+
+.search-content .archive__item-title {
+  font-size: 1.125rem;
+}
+
+.search-content__form {
+  padding: 0;
+}
