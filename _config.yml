@@ -21,12 +21,13 @@ description: 프로젝트를 하면서 한 일과 느낀 것을 정리합니다.
 github_username: minseo0313
 minimal_mistakes_skin: default
 search: true
+search_full_content: true # 글 앞부분만이 아니라 전체를 검색 대상으로
 
 # Build settings
 markdown: kramdown
 remote_theme: mmistakes/minimal-mistakes
 # Outputting
-permalink: /:categories/:title/
+permalink: /posts/:title/
 paginate: 5 # amount of posts to show
 paginate_path: /page:num/
 timezone: Asia/Seoul # https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
